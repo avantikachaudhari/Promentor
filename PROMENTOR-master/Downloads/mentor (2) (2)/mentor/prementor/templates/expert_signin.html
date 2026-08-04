@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expert Sign In - PreMentor</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+{% include "includes/nav.html" %}
+
+
+
+<div class="overlay">
+    <h1>Expert Sign In</h1>
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit">Sign In</button>
+    </form>
+    <a href="{% url 'expert_login' %}">Back</a>
+</div>
+
+<footer>
+    <p>&copy; 2026 PreMentor - Guidance from Retired Industry Experts</p>
+    <p>Contact: info@prementor.com | Privacy Policy | Terms of Service</p>
+</footer>
+
+</body>
+</html>

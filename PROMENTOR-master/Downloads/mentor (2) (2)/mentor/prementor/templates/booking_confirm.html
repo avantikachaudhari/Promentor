@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmed - PreMentor</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% include "includes/nav.html" %}
+
+
+
+<div class="overlay">
+    <div class="mentor-directory">
+        <h1>Booking Confirmed</h1>
+        <div class="booking-card">
+            <p><strong>Mentor ID:</strong> {{ booking.expert.id }}</p>
+            <p><strong>Name:</strong> {{ booking.name }}</p>
+            <p><strong>Email:</strong> {{ booking.email }}</p>
+            <p><strong>Date / Time:</strong> {{ booking.preferred_datetime }}</p>
+            <p><strong>Meeting Type:</strong> {{ booking.get_meeting_type_display }}</p>
+            <p><strong>Message:</strong> {{ booking.message }}</p>
+            <p><strong>Join Link:</strong> <a href="{{ booking.join_link }}" target="_blank" rel="noopener">{{ booking.join_link }}</a></p>
+            <p class="host-note"><em>The mentor will be the meeting host. Use the join link at the scheduled time.</em></p>
+        </div>
+        <a href="{% url 'expert_list' %}" class="view-profile-btn">Back to Directory</a>
+        <a href="{% url 'booking_feedback' booking.id %}" class="view-profile-btn" style="margin-left:12px;">Submit Session Feedback</a>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-container">
+        <p>&copy; 2026 PreMentor - Guidance from Retired Industry Experts</p>
+        <div class="social">
+            <a href="https://www.facebook.com/prementor" target="_blank" rel="noopener noreferrer">Facebook</a> |
+            <a href="https://twitter.com/prementor" target="_blank" rel="noopener noreferrer">Twitter</a> |
+            <a href="https://www.linkedin.com/company/prementor" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+            <a href="https://www.google.com/search?q=PreMentor" target="_blank" rel="noopener noreferrer">Google</a>
+        </div>
+        <div class="share">
+            <a href="#" id="shareFb">Share on Facebook</a> |
+            <a href="#" id="shareTw">Share on Twitter</a> |
+            <a href="#" id="shareLn">Share on LinkedIn</a> |
+            <button id="copyLinkBtn">Copy Link</button>
+        </div>
+    </div>
+    <script>
+        (function() {
+            var pageUrl = window.location.href;
+            var shareText = encodeURIComponent('Check out PreMentor - Guidance from Retired Industry Experts: ' + pageUrl);
+            function openWindow(url) { window.open(url, '_blank', 'noopener'); }
+            var fb = document.getElementById('shareFb');
+            if (fb) fb.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl)); });
+            var tw = document.getElementById('shareTw');
+            if (tw) tw.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://twitter.com/intent/tweet?text=' + shareText); });
+            var ln = document.getElementById('shareLn');
+            if (ln) ln.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(pageUrl) + '&title=' + encodeURIComponent('PreMentor')); });
+            var copyBtn = document.getElementById('copyLinkBtn');
+            if (copyBtn) copyBtn.addEventListener('click', function(){ navigator.clipboard.writeText(pageUrl).then(function(){ alert('Link copied to clipboard!'); }); });
+        })();
+    </script>
+</footer>
+</body>
+</html>

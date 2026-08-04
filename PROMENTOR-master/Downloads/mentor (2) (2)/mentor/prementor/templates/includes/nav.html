@@ -1,0 +1,16 @@
+<nav>
+    <div class="nav-container">
+        <h2 class="nav-logo">PreMentor</h2>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            {% if request.session.student_id or request.session.expert_id %}
+                <li><a href="{% url 'expert_list' %}">Find a Mentor</a></li>
+            {% endif %}
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            {% if request.session.student_id or request.session.expert_id %}
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>

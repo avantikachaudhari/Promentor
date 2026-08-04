@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expert Profile - PreMentor</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+{% include "includes/nav.html" %}
+
+
+
+<div class="overlay">
+    <h1>Your Profile</h1>
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+    <div class="profile-info">
+        {% if expert.profile_image %}
+            <img src="{{ expert.profile_image.url }}" alt="Profile Image" style="width: 150px; height: 150px; border-radius: 50%;">
+        {% endif %}
+        <h2>{{ expert.name }}</h2>
+        <p><strong>Username:</strong> {{ expert.username }}</p>
+        <p><strong>Email:</strong> {{ expert.email }}</p>
+        <p><strong>Contact:</strong> {{ expert.contact_no }}</p>
+        <p><strong>Education:</strong> {{ expert.education_detail }}</p>
+        <p><strong>Experience:</strong> {{ expert.experience }}</p>
+        {% if expert.certificates.all %}
+            <h3>Certificates:</h3>
+            {% for cert in expert.certificates.all %}
+                <img src="{{ cert.image.url }}" alt="Certificate" style="width: 200px; margin: 10px;">
+            {% endfor %}
+        {% endif %}
+    </div>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            <label for="profile_image">Profile Image:</label>
+            <input type="file" id="profile_image" name="profile_image" accept="image/*">
+        </div>
+        <div>
+            <label for="certificates">Upload Certificates (multiple allowed):</label>
+            <input type="file" id="certificates" name="certificates" accept="image/*" multiple>
+        </div>
+        <div>
+            <label for="new_achievement">New Achievement:</label>
+            <textarea id="new_achievement" name="new_achievement">{{ expert.new_achievement }}</textarea>
+        </div>
+        <div>
+            <label for="fee">Fee ($):</label>
+            <input type="number" step="0.01" id="fee" name="fee" value="{{ expert.fee }}">
+        </div>
+        <div>
+            <label for="session_schedule">Session Schedule:</label>
+            <textarea id="session_schedule" name="session_schedule">{{ expert.session_schedule }}</textarea>
+        </div>
+        <button type="submit" name="action" value="save">Save</button>
+        <button type="submit" name="action" value="update">Update</button>
+    </form>
+    <a href="{% url 'home' %}">Back to Home</a>
+</div>
+
+<footer>
+    <div class="footer-container">
+        <p>&copy; 2026 PreMentor - Guidance from Retired Industry Experts</p>
+        <div class="social">
+            <a href="https://www.facebook.com/prementor" target="_blank" rel="noopener noreferrer">Facebook</a> |
+            <a href="https://twitter.com/prementor" target="_blank" rel="noopener noreferrer">Twitter</a> |
+            <a href="https://www.linkedin.com/company/prementor" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+            <a href="https://www.google.com/search?q=PreMentor" target="_blank" rel="noopener noreferrer">Google</a>
+        </div>
+        <div class="share">
+            <a href="#" id="shareFb">Share on Facebook</a> |
+            <a href="#" id="shareTw">Share on Twitter</a> |
+            <a href="#" id="shareLn">Share on LinkedIn</a> |
+            <button id="copyLinkBtn">Copy Link</button>
+        </div>
+    </div>
+    <script>
+        (function() {
+            var pageUrl = window.location.href;
+            var shareText = encodeURIComponent('Check out PreMentor - Guidance from Retired Industry Experts: ' + pageUrl);
+            function openWindow(url) { window.open(url, '_blank', 'noopener'); }
+            var fb = document.getElementById('shareFb');
+            if (fb) fb.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl)); });
+            var tw = document.getElementById('shareTw');
+            if (tw) tw.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://twitter.com/intent/tweet?text=' + shareText); });
+            var ln = document.getElementById('shareLn');
+            if (ln) ln.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(pageUrl) + '&title=' + encodeURIComponent('PreMentor')); });
+            var copyBtn = document.getElementById('copyLinkBtn');
+            if (copyBtn) copyBtn.addEventListener('click', function(){ navigator.clipboard.writeText(pageUrl).then(function(){ alert('Link copied to clipboard!'); }); });
+        })();
+    </script>
+</footer>
+
+</body>
+</html>

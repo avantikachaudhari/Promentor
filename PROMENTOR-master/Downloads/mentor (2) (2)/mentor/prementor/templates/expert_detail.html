@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expert Profile - PreMentor</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+{% include "includes/nav.html" %}
+
+
+
+<div class="overlay">
+    <div class="profile-page">
+        <div class="profile-main">
+            <div class="profile-card">
+                <div class="profile-left">
+                    {% if expert.profile_image %}
+                        <img src="{{ expert.profile_image.url }}" alt="Profile Image" class="profile-avatar">
+                    {% else %}
+                        <div class="profile-avatar placeholder">{{ expert.name|slice:":1" }}</div>
+                    {% endif %}
+                </div>
+                <div class="profile-right">
+                    <h1 class="profile-name">{{ expert.name }}</h1>
+                    <p class="profile-role">{{ expert.education_detail }}</p>
+                    <div class="profile-meta">
+                        <p><strong>Email:</strong> {{ expert.email }}</p>
+                        <p><strong>Contact:</strong> {{ expert.contact_no }}</p>
+                        <p><strong>Experience:</strong> {{ expert.experience }}</p>
+                        {% if expert.fee %}<p><strong>Fee:</strong> ${{ expert.fee }}</p>{% endif %}
+                    </div>
+                    {% if expert.new_achievement %}
+                        <div class="profile-achievement"><strong>Achievement:</strong> {{ expert.new_achievement }}</div>
+                    {% endif %}
+                    {% if expert.certificates.all %}
+                        <div class="profile-certificates">
+                            <h3>Certificates</h3>
+                            {% for cert in expert.certificates.all %}
+                                <img src="{{ cert.image.url }}" alt="Certificate" class="certificate-img">
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <a href="{% url 'expert_list' %}" class="view-profile-btn">Back to Directory</a>
+                </div>
+            </div>
+
+            <aside class="booking-sidebar">
+                <div class="calendar-box">
+                    <h3>Calendar (placeholder)</h3>
+                    <p>Available slots — choose a preferred time and request booking below.</p>
+                    <ul class="slots-list">
+                        <li>Mon, Jan 12 — 10:00 AM UTC</li>
+                        <li>Tue, Jan 13 — 2:00 PM UTC</li>
+                        <li>Wed, Jan 14 — 4:30 PM UTC</li>
+                    </ul>
+                    <p class="tip">Tip: enter one of the above slots in the "Preferred date & time" field when booking.</p>
+                </div>
+
+                <div class="quick-join">
+                    <h4>Quick Join</h4>
+                    <p>Use this link to join a sample Google Meet (replace with real link after booking):</p>
+                    <a href="https://meet.google.com" class="join-btn" target="_blank" rel="noopener">Join Google Meet</a>
+                </div>
+
+                <div class="book-now">
+                    <h4>Book Now</h4>
+                    {% if message %}
+                        <div class="message">{{ message }}</div>
+                    {% endif %}
+                    <form method="post" action="" class="booking-form">
+                        {% csrf_token %}
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" name="name" placeholder="Full name">
+
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com">
+
+                        <label for="preferred_datetime">Preferred date & time</label>
+                        <input type="text" id="preferred_datetime" name="preferred_datetime" placeholder="e.g., 2026-01-15 14:00">
+
+                        <label for="meeting_type">Meeting type</label>
+                        <select id="meeting_type" name="meeting_type">
+                            <option value="google_meet">Google Meet</option>
+                            <option value="zoom">Zoom</option>
+                        </select>
+
+                        <label for="message">Message (optional)</label>
+                        <textarea id="message" name="message" placeholder="Tell the mentor what you'd like to cover"></textarea>
+
+                        <button type="submit" class="primary-btn">Book my session</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Session feedback for this expert -->
+        <div class="feedback-section">
+            <h2>Session Feedback</h2>
+            {% if feedbacks %}
+                <div class="feedback-grid">
+                    {% for fb in feedbacks %}
+                        <div class="feedback-card">
+                            <p><strong>{{ fb.name }}</strong> <small>— {{ fb.submitted_at|date:"Y-m-d H:i" }}</small></p>
+                            <p><strong>Rating:</strong> {{ fb.rating }}</p>
+                            {% if fb.comments %}<p>{{ fb.comments }}</p>{% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No feedback yet for this expert.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-container">
+        <p>&copy; 2026 PreMentor - Guidance from Retired Industry Experts</p>
+        <div class="social">
+            <a href="https://www.facebook.com/prementor" target="_blank" rel="noopener noreferrer">Facebook</a> |
+            <a href="https://twitter.com/prementor" target="_blank" rel="noopener noreferrer">Twitter</a> |
+            <a href="https://www.linkedin.com/company/prementor" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+            <a href="https://www.google.com/search?q=PreMentor" target="_blank" rel="noopener noreferrer">Google</a>
+        </div>
+        <div class="share">
+            <a href="#" id="shareFb">Share on Facebook</a> |
+            <a href="#" id="shareTw">Share on Twitter</a> |
+            <a href="#" id="shareLn">Share on LinkedIn</a> |
+            <button id="copyLinkBtn">Copy Link</button>
+        </div>
+    </div>
+    <script>
+        (function() {
+            var pageUrl = window.location.href;
+            var shareText = encodeURIComponent('Check out PreMentor - Guidance from Retired Industry Experts: ' + pageUrl);
+            function openWindow(url) { window.open(url, '_blank', 'noopener'); }
+            var fb = document.getElementById('shareFb');
+            if (fb) fb.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl)); });
+            var tw = document.getElementById('shareTw');
+            if (tw) tw.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://twitter.com/intent/tweet?text=' + shareText); });
+            var ln = document.getElementById('shareLn');
+            if (ln) ln.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(pageUrl) + '&title=' + encodeURIComponent('PreMentor')); });
+            var copyBtn = document.getElementById('copyLinkBtn');
+            if (copyBtn) copyBtn.addEventListener('click', function(){ navigator.clipboard.writeText(pageUrl).then(function(){ alert('Link copied to clipboard!'); }); });
+        })();
+    </script>
+</footer>
+
+</body>
+</html>

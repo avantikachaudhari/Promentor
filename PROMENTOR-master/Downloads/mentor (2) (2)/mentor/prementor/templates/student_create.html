@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration - PreMentor</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+{% include "includes/nav.html" %}
+
+
+
+<div class="overlay">
+    <h1>Student Registration</h1>
+    {% if message %}
+        <div class="message">{{ message }}</div>
+        <a href="{% url 'student_signin' %}"><button>Go to Sign In</button></a>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div>
+                <label for="email">Email ID:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="contact_no">Contact No:</label>
+                <input type="text" id="contact_no" name="contact_no" required>
+            </div>
+            <div>
+                <label for="education_detail">Education Detail:</label>
+                <textarea id="education_detail" name="education_detail" required></textarea>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+    {% endif %}
+    <a href="{% url 'student_login' %}">Back</a>
+</div>
+
+<footer>
+    <div class="footer-container">
+        <p>&copy; 2026 PreMentor - Guidance from Retired Industry Experts</p>
+        <div class="social">
+            <a href="https://www.facebook.com/prementor" target="_blank" rel="noopener noreferrer">Facebook</a> |
+            <a href="https://twitter.com/prementor" target="_blank" rel="noopener noreferrer">Twitter</a> |
+            <a href="https://www.linkedin.com/company/prementor" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+            <a href="https://www.google.com/search?q=PreMentor" target="_blank" rel="noopener noreferrer">Google</a>
+        </div>
+        <div class="share">
+            <a href="#" id="shareFb">Share on Facebook</a> |
+            <a href="#" id="shareTw">Share on Twitter</a> |
+            <a href="#" id="shareLn">Share on LinkedIn</a> |
+            <button id="copyLinkBtn">Copy Link</button>
+        </div>
+    </div>
+    <script>
+        (function() {
+            var pageUrl = window.location.href;
+            var shareText = encodeURIComponent('Check out PreMentor - Guidance from Retired Industry Experts: ' + pageUrl);
+            function openWindow(url) { window.open(url, '_blank', 'noopener'); }
+            var fb = document.getElementById('shareFb');
+            if (fb) fb.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl)); });
+            var tw = document.getElementById('shareTw');
+            if (tw) tw.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://twitter.com/intent/tweet?text=' + shareText); });
+            var ln = document.getElementById('shareLn');
+            if (ln) ln.addEventListener('click', function(e){ e.preventDefault(); openWindow('https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(pageUrl) + '&title=' + encodeURIComponent('PreMentor')); });
+            var copyBtn = document.getElementById('copyLinkBtn');
+            if (copyBtn) copyBtn.addEventListener('click', function(){ navigator.clipboard.writeText(pageUrl).then(function(){ alert('Link copied to clipboard!'); }); });
+        })();
+    </script>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Session Feedback - PreMentor</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% include "includes/nav.html" %}
+
+
+
+<div class="overlay">
+    <div class="mentor-directory">
+        <h1>Submit Session Feedback</h1>
+        <p class="muted">Help improve future sessions — submit a short feedback about this meeting.</p>
+
+        {% if message %}
+            <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <form method="post" class="feedback-form">
+            {% csrf_token %}
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Your name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating">
+                <option value="5">5 — Excellent</option>
+                <option value="4">4 — Very Good</option>
+                <option value="3">3 — Good</option>
+                <option value="2">2 — Fair</option>
+                <option value="1">1 — Poor</option>
+            </select>
+
+            <label for="comments">Comments</label>
+            <textarea id="comments" name="comments" placeholder="What went well? Any improvements?"></textarea>
+
+            <button type="submit" class="primary-btn">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 PreMentor - Guidance from Retired Industry Experts</p>
+</footer>
+</body>
+</html>

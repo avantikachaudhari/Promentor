@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expert Registration - PreMentor</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+{% include "includes/nav.html" %}
+
+
+
+<div class="overlay">
+    <h1>Expert Registration</h1>
+    {% if message %}
+        <div class="message">{{ message }}</div>
+        <a href="{% url 'expert_signin' %}"><button>Go to Sign In</button></a>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div>
+                <label for="email">Email ID:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="contact_no">Contact No:</label>
+                <input type="text" id="contact_no" name="contact_no" required>
+            </div>
+            <div>
+                <label for="education_detail">Education Detail:</label>
+                <textarea id="education_detail" name="education_detail" required></textarea>
+            </div>
+            <div>
+                <label for="experience">Experience:</label>
+                <textarea id="experience" name="experience" required></textarea>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+    {% endif %}
+    <a href="{% url 'expert_login' %}">Back</a>
+</div>
+
+<footer>
+    <p>&copy; 2026 PreMentor - Guidance from Retired Industry Experts</p>
+    <p>Contact: info@prementor.com | Privacy Policy | Terms of Service</p>
+</footer>
+
+</body>
+</html>
